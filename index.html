@@ -1,0 +1,3414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Rishika ❤️ — A Magical Birthday Surprise</title>
+    <meta
+      name="description"
+      content="A magical, interactive birthday surprise story made especially for Rishika."
+    />
+    <meta property="og:title" content="Happy Birthday Rishika ❤️" />
+    <meta
+      property="og:description"
+      content="A little surprise made especially for you."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --sky-top: #050816;
+        --sky-mid: #0e1638;
+        --sky-bottom: #1d2254;
+        --text-primary: #fbf7ff;
+        --text-secondary: #cfd6f4;
+        --text-muted: #9aa6d6;
+        --card-bg: rgba(16, 24, 58, 0.56);
+        --card-border: rgba(255, 255, 255, 0.16);
+        --card-glow: rgba(167, 139, 250, 0.28);
+        --accent: #ff7aa2;
+        --accent-gold: #ffd166;
+        --accent-glow: rgba(255, 122, 162, 0.45);
+        --bubble-bg: rgba(255, 255, 255, 0.95);
+        --bubble-text: #1b2240;
+        --meadow-a: #10193d;
+        --meadow-b: #16234f;
+        --font-display: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+        --font-body: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+
+      body.day-mode {
+        --sky-top: #3da5f5;
+        --sky-mid: #7ec8ff;
+        --sky-bottom: #daf1ff;
+        --text-primary: #132342;
+        --text-secondary: #273e66;
+        --text-muted: #4b6591;
+        --card-bg: rgba(255, 255, 255, 0.74);
+        --card-border: rgba(255, 255, 255, 0.92);
+        --card-glow: rgba(255, 182, 85, 0.3);
+        --accent: #e84b7a;
+        --accent-gold: #f59e0b;
+        --accent-glow: rgba(232, 75, 122, 0.35);
+        --bubble-bg: #ffffff;
+        --bubble-text: #132342;
+        --meadow-a: #77d487;
+        --meadow-b: #53ba6b;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: var(--font-body);
+        color: var(--text-primary);
+        background: var(--sky-top);
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition: color 1.1s ease, background 1.2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Sky Backdrop & Atmospheric Layers */
+      .sky-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 100%);
+        transition: background 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .sky-aurora {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.7;
+        background:
+          radial-gradient(ellipse 65% 40% at 22% 20%, rgba(129, 140, 248, 0.16), transparent 70%),
+          radial-gradient(ellipse 55% 35% at 78% 28%, rgba(255, 122, 162, 0.14), transparent 70%);
+        transition: opacity 1.1s ease;
+      }
+
+      body.day-mode .sky-aurora {
+        opacity: 0;
+      }
+
+      /* Rainbow in Day Mode */
+      .rainbow-arc {
+        position: fixed;
+        top: 8%;
+        left: 50%;
+        width: min(115vw, 1200px);
+        height: min(58vw, 600px);
+        transform: translateX(-50%) scale(0.92);
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        background: radial-gradient(
+          circle at 50% 100%,
+          transparent 48%,
+          rgba(167, 139, 250, 0.25) 51%,
+          rgba(96, 165, 250, 0.25) 55%,
+          rgba(74, 222, 128, 0.25) 59%,
+          rgba(250, 204, 21, 0.26) 63%,
+          rgba(251, 146, 60, 0.26) 67%,
+          rgba(248, 113, 113, 0.26) 71%,
+          transparent 75%
+        );
+        filter: blur(2px);
+      }
+
+      body.day-mode .rainbow-arc {
+        opacity: 0.9;
+        transform: translateX(-50%) scale(1);
+      }
+
+      /* Starfield, Fireflies, Clouds, Hearts, Butterflies Layers */
+      .star-layer,
+      .firefly-layer,
+      .cloud-layer,
+      .heart-layer,
+      .butterfly-layer,
+      .flower-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .star-layer {
+        z-index: 2;
+        transition: opacity 1s ease, transform 1s ease;
+      }
+
+      body.day-mode .star-layer {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.96);
+        pointer-events: none;
+      }
+
+      .ambient-star {
+        position: absolute;
+        border-radius: 50%;
+        background: #ffffff;
+        opacity: 0.7;
+        animation: starTwinkle var(--dur, 3.2s) ease-in-out infinite alternate;
+      }
+
+      .interactive-star {
+        position: absolute;
+        pointer-events: auto;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        padding: 10px;
+        transform: translate(-50%, -50%);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 4;
+      }
+
+      body.day-mode .interactive-star {
+        pointer-events: none;
+      }
+
+      .interactive-star svg {
+        display: block;
+        width: var(--sz, 22px);
+        height: var(--sz, 22px);
+        filter: drop-shadow(0 0 8px currentColor);
+        animation: starFloatPulse var(--dur, 3.5s) ease-in-out infinite alternate;
+        transition: transform 0.35s ease, color 0.35s ease;
+      }
+
+      .interactive-star:hover svg,
+      .interactive-star:focus-visible svg {
+        transform: scale(1.42) rotate(22deg);
+      }
+
+      .interactive-star.star-pop svg {
+        animation: starPopSpin 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @keyframes starTwinkle {
+        0% {
+          opacity: 0.25;
+          transform: scale(0.8);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1.25);
+        }
+      }
+
+      @keyframes starFloatPulse {
+        0% {
+          transform: scale(0.9) rotate(0deg);
+          opacity: 0.78;
+        }
+        100% {
+          transform: scale(1.16) rotate(12deg);
+          opacity: 1;
+        }
+      }
+
+      @keyframes starPopSpin {
+        0% {
+          transform: scale(1) rotate(0deg);
+        }
+        40% {
+          transform: scale(1.85) rotate(130deg);
+        }
+        100% {
+          transform: scale(1.15) rotate(240deg);
+        }
+      }
+
+      /* Shooting stars */
+      .shooting-star {
+        position: fixed;
+        width: 120px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff9d6 80%, #ffffff);
+        border-radius: 999px;
+        pointer-events: none;
+        z-index: 3;
+        filter: drop-shadow(0 0 6px #fff3b0);
+        animation: shootAcross 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes shootAcross {
+        0% {
+          opacity: 0;
+          transform: translate(0, 0) rotate(var(--ang, 28deg)) scaleX(0.2);
+        }
+        15% {
+          opacity: 1;
+          transform: translate(30px, 16px) rotate(var(--ang, 28deg)) scaleX(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--tx, 260px), var(--ty, 140px)) rotate(var(--ang, 28deg)) scaleX(0.4);
+        }
+      }
+
+      /* Fireflies */
+      .firefly-layer {
+        z-index: 3;
+        transition: opacity 0.9s ease;
+      }
+
+      body.day-mode .firefly-layer {
+        opacity: 0;
+      }
+
+      .firefly {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ffe58f;
+        box-shadow: 0 0 12px 3px rgba(255, 220, 110, 0.85);
+        animation: fireflyDrift var(--dur, 11s) ease-in-out infinite alternate;
+      }
+
+      @keyframes fireflyDrift {
+        0% {
+          transform: translate(0, 0) scale(0.7);
+          opacity: 0.2;
+        }
+        35% {
+          opacity: 0.95;
+        }
+        70% {
+          transform: translate(var(--dx, 60px), var(--dy, -75px)) scale(1.2);
+          opacity: 0.85;
+        }
+        100% {
+          transform: translate(calc(var(--dx, 60px) * -0.5), calc(var(--dy, -75px) * 1.25)) scale(0.65);
+          opacity: 0.3;
+        }
+      }
+
+      /* Floating Clouds */
+      .cloud-layer {
+        z-index: 2;
+      }
+
+      .cloud {
+        position: absolute;
+        width: var(--cw, 220px);
+        height: calc(var(--cw, 220px) * 0.34);
+        border-radius: 999px;
+        background: rgba(173, 189, 255, 0.1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        filter: blur(1px);
+        transition: background 1.2s ease, opacity 1.2s ease, box-shadow 1.2s ease;
+        animation: cloudFloat var(--cdur, 55s) linear infinite;
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .cloud::before {
+        width: 50%;
+        height: 120%;
+        top: -55%;
+        left: 16%;
+      }
+
+      .cloud::after {
+        width: 38%;
+        height: 95%;
+        top: -40%;
+        right: 18%;
+      }
+
+      body.day-mode .cloud {
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 14px 36px rgba(61, 145, 220, 0.16);
+        filter: blur(0px);
+      }
+
+      .cloud.day-only {
+        opacity: 0;
+      }
+
+      body.day-mode .cloud.day-only {
+        opacity: 0.92;
+      }
+
+      @keyframes cloudFloat {
+        0% {
+          transform: translateX(-28vw) translateY(0);
+        }
+        50% {
+          transform: translateX(52vw) translateY(-8px);
+        }
+        100% {
+          transform: translateX(128vw) translateY(0);
+        }
+      }
+
+      /* Butterflies (Day Mode) */
+      .butterfly-layer {
+        z-index: 4;
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+
+      body.day-mode .butterfly-layer {
+        opacity: 1;
+      }
+
+      .butterfly {
+        position: absolute;
+        width: 30px;
+        height: 26px;
+        animation: butterflyFlight var(--bdur, 16s) ease-in-out infinite alternate;
+      }
+
+      .butterfly-wings {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: wingFlap 0.35s ease-in-out infinite alternate;
+      }
+
+      @keyframes butterflyFlight {
+        0% {
+          transform: translate(0, 0) rotate(-6deg);
+        }
+        33% {
+          transform: translate(110px, -70px) rotate(10deg);
+        }
+        66% {
+          transform: translate(210px, 20px) rotate(-12deg);
+        }
+        100% {
+          transform: translate(310px, -90px) rotate(8deg);
+        }
+      }
+
+      @keyframes wingFlap {
+        0% {
+          transform: scaleX(1);
+        }
+        100% {
+          transform: scaleX(0.45);
+        }
+      }
+
+      /* Day Mode Meadow Flowers */
+      .flower-layer {
+        z-index: 2;
+        pointer-events: none;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        opacity: 0;
+        transform: translateY(35px);
+        transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      body.day-mode .flower-layer {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .meadow-flower {
+        transform-origin: bottom center;
+        animation: flowerSway var(--fdur, 4.5s) ease-in-out infinite alternate;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+      }
+
+      @keyframes flowerSway {
+        0% {
+          transform: rotate(-5deg);
+        }
+        100% {
+          transform: rotate(6deg);
+        }
+      }
+
+      /* Interactive Floating Hearts */
+      .heart-layer {
+        z-index: 5;
+      }
+
+      .floating-heart-btn {
+        position: absolute;
+        bottom: -60px;
+        pointer-events: auto;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        padding: 10px;
+        color: #ff6b9d;
+        filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.55));
+        animation: heartRise var(--hdur, 14s) linear infinite;
+        transition: transform 0.2s ease;
+      }
+
+      .floating-heart-btn:hover {
+        transform: scale(1.28);
+      }
+
+      @keyframes heartRise {
+        0% {
+          transform: translateY(0) translateX(0) rotate(-8deg) scale(0.85);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.92;
+        }
+        50% {
+          transform: translateY(-55vh) translateX(var(--sway, 24px)) rotate(8deg) scale(1.05);
+          opacity: 0.88;
+        }
+        90% {
+          opacity: 0.65;
+        }
+        100% {
+          transform: translateY(-115vh) translateX(calc(var(--sway, 24px) * -0.7)) rotate(-10deg) scale(0.95);
+          opacity: 0;
+        }
+      }
+
+      /* Floating Heart Wish Toast */
+      .wish-float-toast {
+        position: fixed;
+        z-index: 60;
+        pointer-events: none;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: var(--bubble-bg);
+        color: var(--bubble-text);
+        font-size: 0.92rem;
+        font-weight: 600;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+        transform: translate(-50%, -50%);
+        animation: toastAscend 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        white-space: nowrap;
+      }
+
+      @keyframes toastAscend {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -10%) scale(0.75);
+        }
+        20% {
+          opacity: 1;
+          transform: translate(-50%, -60%) scale(1.04);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -170%) scale(0.96);
+        }
+      }
+
+      /* Interactive Celestial Moon / Sun Toggle */
+      .celestial-wrapper {
+        position: fixed;
+        top: 22px;
+        right: 26px;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .celestial-orb {
+        position: relative;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        background: transparent;
+        padding: 0;
+        outline-offset: 6px;
+        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .celestial-orb:hover {
+        transform: scale(1.08) rotate(8deg);
+      }
+
+      .celestial-orb.morphing {
+        animation: celestialMorph 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes celestialMorph {
+        0% {
+          transform: scale(1) rotate(0deg);
+        }
+        45% {
+          transform: scale(0.62) rotate(180deg);
+        }
+        100% {
+          transform: scale(1) rotate(360deg);
+        }
+      }
+
+      .moon-face,
+      .sun-face {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .moon-face {
+        background: radial-gradient(circle at 32% 30%, #fffdf4 0%, #f6e7b4 55%, #dec378 100%);
+        box-shadow:
+          0 0 28px rgba(255, 240, 178, 0.8),
+          0 0 70px rgba(255, 224, 130, 0.42),
+          inset -10px -10px 18px rgba(173, 143, 74, 0.3);
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .moon-crater {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(188, 159, 92, 0.25);
+        box-shadow: inset 1px 1px 3px rgba(135, 108, 52, 0.25);
+      }
+
+      .sun-face {
+        background: radial-gradient(circle at 38% 35%, #fff9c4 0%, #ffd447 52%, #ff9f1c 100%);
+        box-shadow:
+          0 0 36px rgba(255, 212, 71, 0.95),
+          0 0 90px rgba(255, 168, 38, 0.55);
+        opacity: 0;
+        transform: scale(0.4) rotate(-90deg);
+      }
+
+      .sun-rays {
+        position: absolute;
+        inset: -16px;
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+          from 0deg,
+          rgba(255, 226, 105, 0.65) 0deg 10deg,
+          transparent 10deg 30deg
+        );
+        -webkit-mask-image: radial-gradient(circle, transparent 52%, black 54%);
+        mask-image: radial-gradient(circle, transparent 52%, black 54%);
+        animation: sunSpin 18s linear infinite;
+      }
+
+      @keyframes sunSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      body.day-mode .moon-face {
+        opacity: 0;
+        transform: scale(0.4) rotate(90deg);
+      }
+
+      body.day-mode .sun-face {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+
+      .celestial-hint {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--text-secondary);
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        backdrop-filter: blur(10px);
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: background 0.8s ease, color 0.8s ease, border-color 0.8s ease;
+      }
+
+      /* Fullscreen Particle & Fireworks Canvas */
+      #fx-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 45;
+        pointer-events: none;
+      }
+
+      /* Main Content Flow */
+      main {
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Starting Screen / Hero */
+      .hero-section {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 96px 24px 64px;
+        position: relative;
+      }
+
+      .hero-card {
+        max-width: 780px;
+        padding: 40px 32px;
+        border-radius: 32px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35), 0 0 60px var(--card-glow);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        position: relative;
+        z-index: 12;
+        transition: background 1s ease, border-color 1s ease, box-shadow 1s ease;
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 5vw, 3.85rem);
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+        margin-bottom: 18px;
+        text-shadow: 0 4px 28px rgba(255, 160, 200, 0.35);
+      }
+
+      .hero-subtitle {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .hero-ist-timer {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px 14px;
+        margin-bottom: 28px;
+        padding: 10px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--card-border);
+        font-size: 0.92rem;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-ist-timer strong {
+        color: var(--accent-gold);
+      }
+
+      .begin-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 34px;
+        font-family: var(--font-body);
+        font-size: 1.08rem;
+        font-weight: 600;
+        color: #ffffff;
+        background: linear-gradient(135deg, #ff5e95 0%, #c056f7 55%, #7c5cff 100%);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow:
+          0 10px 32px rgba(255, 94, 149, 0.45),
+          0 0 28px rgba(192, 86, 247, 0.35);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+        animation: btnGlowPulse 2.8s ease-in-out infinite alternate;
+      }
+
+      .begin-btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow:
+          0 14px 40px rgba(255, 94, 149, 0.62),
+          0 0 40px rgba(192, 86, 247, 0.52);
+      }
+
+      .begin-btn:active {
+        transform: scale(0.98);
+      }
+
+      @keyframes btnGlowPulse {
+        0% {
+          box-shadow: 0 10px 28px rgba(255, 94, 149, 0.4), 0 0 20px rgba(192, 86, 247, 0.3);
+        }
+        100% {
+          box-shadow: 0 14px 38px rgba(255, 94, 149, 0.65), 0 0 38px rgba(255, 209, 102, 0.45);
+        }
+      }
+
+      .hero-critters {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: clamp(20px, 6vw, 80px);
+        margin-top: 34px;
+        min-height: 150px;
+        position: relative;
+        z-index: 12;
+      }
+
+      /* Story Experience Container */
+      .story-experience {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.9s ease;
+      }
+
+      .story-experience.revealed {
+        display: block;
+        opacity: 1;
+      }
+
+      .story-section {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 88px 24px;
+        position: relative;
+      }
+
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(36px);
+        transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-kicker {
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        text-align: center;
+        margin-bottom: 12px;
+      }
+
+      .section-heading {
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+        font-weight: 700;
+        text-align: center;
+        text-wrap: balance;
+        margin-bottom: 14px;
+        line-height: 1.2;
+      }
+
+      .section-lead {
+        max-width: 64ch;
+        margin: 0 auto 44px;
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 1.06rem;
+        line-height: 1.7;
+      }
+
+      /* 3D Critter Playground & 3D Penguins / Pandas */
+      .playground-arena {
+        position: relative;
+        width: 100%;
+        min-height: 410px;
+        border-radius: 32px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 85% 45% at 50% 108%, rgba(165, 198, 255, 0.25), transparent 70%),
+          linear-gradient(180deg, rgba(16, 26, 64, 0.52) 0%, rgba(28, 42, 92, 0.72) 62%, rgba(212, 228, 255, 0.16) 100%);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3), inset 0 -24px 48px rgba(180, 210, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        perspective: 900px;
+        cursor: pointer;
+        transition: background 1s ease, border-color 1s ease;
+      }
+
+      body.day-mode .playground-arena {
+        background:
+          radial-gradient(ellipse 90% 42% at 50% 104%, rgba(74, 200, 108, 0.62), transparent 70%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(214, 245, 224, 0.68) 65%, rgba(114, 212, 134, 0.85) 100%);
+      }
+
+      .playground-ground {
+        position: absolute;
+        left: -6%;
+        right: -6%;
+        bottom: -24px;
+        height: 44%;
+        border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+        background: linear-gradient(180deg, rgba(205, 224, 255, 0.24) 0%, rgba(155, 184, 242, 0.14) 100%);
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+        pointer-events: none;
+        transition: background 1s ease;
+      }
+
+      body.day-mode .playground-ground {
+        background: linear-gradient(180deg, #86e08f 0%, #58be6c 100%);
+        border-top: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .playground-props {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .playground-hint {
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 4;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        padding: 6px 16px;
+        border-radius: 999px;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .playground-critter {
+        position: absolute;
+        transform: translate(-50%, 0);
+        transform-style: preserve-3d;
+        transition:
+          left 0.85s cubic-bezier(0.34, 1.56, 0.64, 1),
+          bottom 0.85s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.65s ease,
+          transform 0.5s ease;
+        z-index: 8;
+      }
+
+      .critter-slot {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform-style: preserve-3d;
+        perspective: 650px;
+      }
+
+      .penguin-actor,
+      .panda-actor {
+        position: relative;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        padding: 6px;
+        outline-offset: 6px;
+        transform-style: preserve-3d;
+        transition:
+          transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.6s ease;
+      }
+
+      .penguin-actor:hover,
+      .panda-actor:hover {
+        transform: translateY(-4px) rotateY(14deg) rotateX(6deg) scale(1.07);
+      }
+
+      /* Penguin visibility & Day Mode goodbye */
+      .penguin-actor {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+
+      body.day-mode .penguin-actor:not(.finale-critter) {
+        opacity: 0;
+        transform: translateX(-110px) translateY(20px) rotateY(-45deg) scale(0.65);
+        pointer-events: none;
+      }
+
+      /* Panda visibility & Night Mode exit */
+      .panda-actor {
+        opacity: 0;
+        transform: translateX(110px) translateY(20px) rotateY(45deg) scale(0.65);
+        pointer-events: none;
+        position: absolute;
+        bottom: 0;
+      }
+
+      body.day-mode .panda-actor:not(.finale-critter) {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        pointer-events: auto;
+        position: relative;
+      }
+
+      .finale-critter {
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        position: relative !important;
+      }
+
+      .critter-svg {
+        width: 112px;
+        height: 128px;
+        display: block;
+        filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.34));
+        transform-style: preserve-3d;
+        animation: critterIdle3D 3.4s ease-in-out infinite alternate;
+      }
+
+      .critter-svg.small {
+        width: 88px;
+        height: 102px;
+      }
+
+      .critter-svg.tiny {
+        width: 78px;
+        height: 90px;
+      }
+
+      @keyframes critterIdle3D {
+        0% {
+          transform: translateY(0) rotateY(-8deg) rotateZ(-2deg);
+        }
+        100% {
+          transform: translateY(-8px) rotateY(8deg) rotateZ(2deg);
+        }
+      }
+
+      /* Penguin & Panda 3D click animations */
+      .anim-jump-dance .critter-svg {
+        animation: critterJump3D 1.05s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .anim-roll .critter-svg {
+        animation: pandaRoll3D 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .anim-wave .wing-right,
+      .anim-jump-dance .wing-right {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: wingWave 0.2s ease-in-out 6 alternate;
+      }
+
+      .anim-wave .wing-left {
+        transform-box: fill-box;
+        transform-origin: right center;
+        animation: wingWaveLeft 0.22s ease-in-out 5 alternate;
+      }
+
+      .bamboo-prop {
+        opacity: 0;
+        transform: scale(0.4) translateY(10px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .eating-bamboo .bamboo-prop {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        animation: bambooMunch 0.24s ease-in-out 6 alternate;
+      }
+
+      @keyframes critterJump3D {
+        0% {
+          transform: translateY(0) rotateY(0deg) rotateZ(0deg) scale(1);
+        }
+        30% {
+          transform: translateY(-32px) rotateY(180deg) rotateZ(-8deg) scale(1.1);
+        }
+        65% {
+          transform: translateY(-14px) rotateY(360deg) rotateZ(8deg) scale(1.06);
+        }
+        100% {
+          transform: translateY(0) rotateY(360deg) rotateZ(0deg) scale(1);
+        }
+      }
+
+      @keyframes pandaRoll3D {
+        0% {
+          transform: translateY(0) rotateZ(0deg) rotateY(0deg);
+        }
+        40% {
+          transform: translateY(-22px) rotateZ(180deg) rotateY(25deg) scale(1.08);
+        }
+        80% {
+          transform: translateY(-6px) rotateZ(360deg) rotateY(0deg) scale(1.04);
+        }
+        100% {
+          transform: translateY(0) rotateZ(360deg);
+        }
+      }
+
+      @keyframes wingWave {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(-44deg);
+        }
+      }
+
+      @keyframes wingWaveLeft {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(40deg);
+        }
+      }
+
+      @keyframes bambooMunch {
+        0% {
+          transform: translateY(0) rotate(-6deg);
+        }
+        100% {
+          transform: translateY(-4px) rotate(6deg);
+        }
+      }
+
+      /* Speech bubble above critters */
+      .critter-bubble {
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%) translateY(8px) scale(0.85);
+        background: var(--bubble-bg);
+        color: var(--bubble-text);
+        padding: 9px 15px;
+        border-radius: 16px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 25;
+        transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .critter-bubble::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 7px solid transparent;
+        border-top-color: var(--bubble-bg);
+      }
+
+      .critter-bubble.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+
+      /* Heart kiss particle from penguin */
+      .kiss-heart {
+        position: absolute;
+        top: 22px;
+        left: 56%;
+        pointer-events: none;
+        color: #ff5d94;
+        font-size: 1.15rem;
+        z-index: 24;
+        animation: kissFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes kissFly {
+        0% {
+          opacity: 0;
+          transform: translate(0, 0) scale(0.5);
+        }
+        25% {
+          opacity: 1;
+          transform: translate(18px, -22px) scale(1.15);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(54px, -78px) scale(0.85) rotate(18deg);
+        }
+      }
+
+      /* Countdown Section */
+      .countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(110px, 1fr));
+        gap: 20px;
+        max-width: 780px;
+        margin: 0 auto 24px;
+      }
+
+      @media (max-width: 640px) {
+        .countdown-grid {
+          grid-template-columns: repeat(2, minmax(120px, 1fr));
+          gap: 14px;
+        }
+      }
+
+      .countdown-card {
+        padding: 28px 16px;
+        border-radius: 24px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2), 0 0 32px var(--card-glow);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        text-align: center;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 1s ease;
+      }
+
+      .countdown-card:hover {
+        transform: translateY(-6px);
+      }
+
+      .countdown-value {
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.05;
+        color: var(--text-primary);
+        text-shadow: 0 0 22px var(--accent-glow);
+      }
+
+      .countdown-label {
+        margin-top: 8px;
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .timer-mode-tabs {
+        display: inline-flex;
+        gap: 6px;
+        padding: 5px;
+        border-radius: 14px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        margin: 0 auto 24px;
+      }
+
+      .timer-tab-btn {
+        padding: 8px 16px;
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-body);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+
+      .timer-tab-btn.active {
+        background: linear-gradient(135deg, #ff5e95, #8b5cf6);
+        color: #ffffff;
+      }
+
+      .ist-live-readout {
+        margin-top: 14px;
+        font-size: 0.96rem;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ist-live-readout strong {
+        color: var(--accent-gold);
+      }
+
+      /* Floating Flip Wish Cards */
+      .wish-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 700px) {
+        .wish-cards-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+      }
+
+      .wish-card-wrap {
+        perspective: 1200px;
+        height: 220px;
+        animation: cardFloat 5s ease-in-out infinite alternate;
+      }
+
+      .wish-card-wrap:nth-child(2) {
+        animation-delay: -1.3s;
+      }
+
+      .wish-card-wrap:nth-child(3) {
+        animation-delay: -2.6s;
+      }
+
+      .wish-card-wrap:nth-child(4) {
+        animation-delay: -3.8s;
+      }
+
+      @keyframes cardFloat {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .wish-card {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        text-align: center;
+        padding: 0;
+      }
+
+      .wish-card.flipped {
+        transform: rotateY(180deg);
+      }
+
+      .wish-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 26px;
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22), 0 0 32px var(--card-glow);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .wish-front {
+        gap: 12px;
+        color: var(--text-primary);
+      }
+
+      .wish-emblem {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.45rem;
+        background: linear-gradient(135deg, rgba(255, 122, 162, 0.24), rgba(255, 209, 102, 0.24));
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .wish-front-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .wish-front-sub {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      .wish-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(145deg, rgba(255, 122, 162, 0.24), var(--card-bg));
+      }
+
+      .wish-quote {
+        font-family: var(--font-display);
+        font-size: 1.32rem;
+        line-height: 1.5;
+        font-weight: 600;
+        color: var(--text-primary);
+        text-wrap: balance;
+      }
+
+      .wish-back-note {
+        margin-top: 12px;
+        font-size: 0.82rem;
+        color: var(--accent-gold);
+        font-weight: 600;
+      }
+
+      /* Secret Easter Egg Section (Moon clicked 5 times) */
+      .secret-easter-egg {
+        display: none;
+        max-width: 760px;
+        margin: 24px auto 40px;
+        padding: 46px 36px;
+        border-radius: 30px;
+        background: linear-gradient(155deg, rgba(255, 214, 102, 0.16), var(--card-bg) 60%, rgba(255, 122, 162, 0.16));
+        border: 1px solid rgba(255, 214, 102, 0.5);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35), 0 0 55px rgba(255, 209, 102, 0.24);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        text-align: center;
+      }
+
+      .secret-easter-egg.unlocked {
+        display: block;
+        animation: secretUnfold 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes secretUnfold {
+        0% {
+          opacity: 0;
+          transform: scale(0.92) translateY(24px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .letter-body {
+        font-family: var(--font-display);
+        font-size: clamp(1.12rem, 2.2vw, 1.38rem);
+        line-height: 1.95;
+        color: var(--text-primary);
+        white-space: pre-line;
+        margin-top: 18px;
+      }
+
+      .letter-sign {
+        margin-top: 22px;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      /* Grand Finale Scene */
+      .finale-section {
+        position: relative;
+        min-height: 92vh;
+        padding: 96px 24px 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .finale-balloons {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .balloon {
+        position: absolute;
+        bottom: -120px;
+        width: 44px;
+        height: 54px;
+        border-radius: 50% 50% 46% 46%;
+        opacity: 0.88;
+        box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.16), 0 8px 20px rgba(0, 0, 0, 0.15);
+        animation: balloonRise var(--bdur, 13s) linear infinite;
+      }
+
+      .balloon::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: 1.5px;
+        height: 46px;
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      @keyframes balloonRise {
+        0% {
+          transform: translateY(0) translateX(0) rotate(-4deg);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.9;
+        }
+        50% {
+          transform: translateY(-48vh) translateX(var(--bsway, 20px)) rotate(5deg);
+        }
+        100% {
+          transform: translateY(-105vh) translateX(calc(var(--bsway, 20px) * -0.5)) rotate(-5deg);
+          opacity: 0;
+        }
+      }
+
+      .finale-stage {
+        position: relative;
+        z-index: 4;
+        max-width: 980px;
+        width: 100%;
+        padding: 46px 28px;
+        border-radius: 34px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34), 0 0 70px var(--accent-glow);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .finale-sky-icons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        font-size: 1.9rem;
+        margin-bottom: 18px;
+      }
+
+      .finale-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 5.4vw, 4.1rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: 0.01em;
+        text-wrap: balance;
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, #ffd166, #ff7aa2, #c792ff, #ffd166);
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 4px 24px rgba(255, 122, 162, 0.45));
+        animation: shimmerText 4.5s linear infinite;
+      }
+
+      @keyframes shimmerText {
+        to {
+          background-position: 220% center;
+        }
+      }
+
+      .finale-message {
+        max-width: 60ch;
+        margin: 0 auto 28px;
+        font-size: clamp(1.05rem, 2vw, 1.28rem);
+        line-height: 1.75;
+        color: var(--text-secondary);
+      }
+
+      .finale-characters {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(14px, 3.5vw, 38px);
+        margin: 26px 0 30px;
+      }
+
+      .finale-signature {
+        font-family: var(--font-display);
+        font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+        font-weight: 700;
+        color: var(--text-primary);
+        letter-spacing: 0.03em;
+      }
+
+      /* Floating Gift Box */
+      .floating-gift-btn {
+        position: fixed;
+        bottom: 22px;
+        left: 22px;
+        z-index: 48;
+        width: 60px;
+        height: 60px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: linear-gradient(135deg, #ff5e95, #ff9966);
+        color: #ffffff;
+        font-size: 1.75rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 14px 32px rgba(255, 94, 149, 0.48);
+        animation: giftBob 2.6s ease-in-out infinite;
+        transition: transform 0.25s ease;
+      }
+
+      .floating-gift-btn:hover {
+        transform: scale(1.1);
+      }
+
+      .floating-gift-btn.shaking {
+        animation: giftShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+
+      @keyframes giftBob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+
+      @keyframes giftShake {
+        10%,
+        90% {
+          transform: translate3d(-2px, 0, 0) rotate(-6deg);
+        }
+        20%,
+        80% {
+          transform: translate3d(4px, 0, 0) rotate(8deg);
+        }
+        30%,
+        50%,
+        70% {
+          transform: translate3d(-5px, -4px, 0) rotate(-10deg) scale(1.12);
+        }
+        40%,
+        60% {
+          transform: translate3d(5px, -4px, 0) rotate(10deg) scale(1.12);
+        }
+      }
+
+      /* Gift Modal */
+      .gift-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        background: rgba(6, 9, 25, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .gift-modal-backdrop.open {
+        display: flex;
+        animation: modalFadeIn 0.35s ease forwards;
+      }
+
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .gift-modal-card {
+        position: relative;
+        max-width: 460px;
+        width: 100%;
+        padding: 36px 28px 30px;
+        border-radius: 30px;
+        background: linear-gradient(155deg, rgba(20, 25, 62, 0.96), rgba(48, 22, 68, 0.96));
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(255, 122, 162, 0.35);
+        text-align: center;
+        animation: modalPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes modalPop {
+        0% {
+          opacity: 0;
+          transform: scale(0.65) translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .gift-box-stage {
+        position: relative;
+        height: 196px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        margin-bottom: 18px;
+      }
+
+      .gift-pop-penguin {
+        position: relative;
+        z-index: 2;
+        margin-bottom: -24px;
+        animation: penguinPopOut 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      .gift-open-base {
+        position: relative;
+        z-index: 3;
+        width: 124px;
+        height: 62px;
+        border-radius: 10px 10px 14px 14px;
+        background: linear-gradient(135deg, #ff5e95, #e11d74);
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .gift-open-base::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 22px;
+        transform: translateX(-50%);
+        background: #ffd166;
+      }
+
+      .gift-open-lid {
+        position: absolute;
+        top: 12px;
+        left: calc(50% - 66px);
+        width: 132px;
+        height: 22px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #ff7aa2, #f43f5e);
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        z-index: 4;
+        transform-origin: left center;
+        animation: lidFlipOpen 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      .gift-open-lid::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 22px;
+        transform: translateX(-50%);
+        background: #ffd166;
+      }
+
+      @keyframes lidFlipOpen {
+        0% {
+          transform: translateY(72px) rotate(0deg);
+        }
+        100% {
+          transform: translateY(-6px) rotate(-28deg);
+        }
+      }
+
+      @keyframes penguinPopOut {
+        0% {
+          opacity: 0;
+          transform: translateY(55px) scale(0.4);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .gift-modal-text {
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        line-height: 1.45;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 22px;
+      }
+
+      .modal-close-btn {
+        padding: 10px 26px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        font-family: var(--font-body);
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+
+      .modal-close-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+        transform: translateY(-2px);
+      }
+
+      /* Floating Music Player */
+      .music-player {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        z-index: 48;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: background 0.8s ease, border-color 0.8s ease;
+      }
+
+      .music-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: none;
+        background: linear-gradient(135deg, #ff5e95, #8b5cf6);
+        color: #ffffff;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+      }
+
+      .music-btn:hover {
+        transform: scale(1.08);
+      }
+
+      .music-meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+
+      .music-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+
+      .music-status {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .volume-slider {
+        width: 72px;
+        accent-color: #ff6b9d;
+        cursor: pointer;
+      }
+
+      .music-upload-btn {
+        background: transparent;
+        border: 1px solid var(--card-border);
+        color: var(--text-secondary);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .music-upload-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+        color: var(--text-primary);
+      }
+
+      @media (max-width: 520px) {
+        .celestial-wrapper {
+          top: 14px;
+          right: 14px;
+        }
+        .celestial-orb {
+          width: 72px;
+          height: 72px;
+        }
+        .music-player {
+          bottom: 14px;
+          right: 14px;
+          padding: 8px 12px;
+          gap: 8px;
+        }
+        .music-meta {
+          display: none;
+        }
+        .volume-slider {
+          width: 58px;
+        }
+        .floating-gift-btn {
+          bottom: 14px;
+          left: 14px;
+          width: 52px;
+          height: 52px;
+          font-size: 1.5rem;
+        }
+        .hero-card {
+          padding: 30px 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Sky & Atmospheric Layers -->
+    <div class="sky-backdrop" aria-hidden="true"></div>
+    <div class="sky-aurora" aria-hidden="true"></div>
+    <div class="rainbow-arc" aria-hidden="true"></div>
+
+    <div class="star-layer" id="star-layer" aria-hidden="false"></div>
+    <div class="firefly-layer" id="firefly-layer" aria-hidden="true"></div>
+    <div class="cloud-layer" id="cloud-layer" aria-hidden="true"></div>
+    <div class="butterfly-layer" id="butterfly-layer" aria-hidden="true"></div>
+    <div class="flower-layer" id="flower-layer" aria-hidden="true"></div>
+    <div class="heart-layer" id="heart-layer"></div>
+
+    <!-- Interactive Moon & Sun Toggle -->
+    <div class="celestial-wrapper">
+      <button
+        type="button"
+        id="celestial-orb"
+        class="celestial-orb"
+        aria-label="Toggle between Moon Night Mode and Sun Day Mode"
+        title="Click the Moon!"
+      >
+        <span class="moon-face">
+          <span class="moon-crater" style="width:18px;height:18px;top:22%;left:26%;"></span>
+          <span class="moon-crater" style="width:12px;height:12px;top:54%;left:58%;"></span>
+          <span class="moon-crater" style="width:14px;height:14px;top:62%;left:28%;"></span>
+        </span>
+        <span class="sun-face">
+          <span class="sun-rays"></span>
+        </span>
+      </button>
+      <span class="celestial-hint" id="celestial-hint">Tap the Moon</span>
+    </div>
+
+    <!-- Particle & Fireworks Canvas -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <main>
+      <!-- Starting Screen -->
+      <section class="hero-section" id="hero">
+        <div class="hero-card">
+          <h1 class="hero-title">🎂 Happy Birthday Rishika ❤️</h1>
+          <p class="hero-subtitle">"A little surprise made especially for you."</p>
+          <div class="hero-ist-timer" id="hero-ist-timer" role="timer" aria-live="polite">
+            <span>🎂 Today Is Your Birthday!</span>
+            <span>·</span>
+            <span id="hero-ist-clock">IST: --:--:--</span>
+            <span>·</span>
+            <strong id="hero-ist-remaining">--h --m --s left today</strong>
+          </div>
+          <div>
+            <button type="button" id="begin-btn" class="begin-btn">
+              ✨ Begin The Surprise ✨
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-critters" id="hero-critters">
+          <!-- 3D Hero Penguins & Day-Mode Pandas injected via JS -->
+        </div>
+      </section>
+
+      <!-- Story Experience Revealed on Begin -->
+      <div class="story-experience" id="story-experience">
+        <!-- Chapter 1: 3D Critter Playground -->
+        <section class="story-section reveal-on-scroll" id="chapter-companions">
+          <p class="section-kicker">Chapter I · 3D Critter Playground</p>
+          <h2 class="section-heading">Touch Any Penguin &amp; Watch Them Gather!</h2>
+          <p class="section-lead">
+            Welcome to the magical playground! Tap any 3D penguin and all of them will rush together in a huddle to wish you Happy Birthday—or tap the Moon above to invite the 3D pandas to the sunlit meadow.
+          </p>
+          <div class="playground-arena" id="critter-playground" aria-label="Interactive 3D Penguin and Panda Playground">
+            <span class="playground-hint" id="playground-hint">🐧 Tap any penguin to gather everyone together!</span>
+            <div class="playground-props" id="playground-props" aria-hidden="true"></div>
+            <div class="playground-ground" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- Chapter 2: Real-Time Indian Standard Time Birthday Timer -->
+        <section class="story-section reveal-on-scroll" id="chapter-countdown" style="text-align:center;">
+          <p class="section-kicker">Chapter II · Indian Standard Time (IST)</p>
+          <h2 class="section-heading" id="timer-heading">🎂 Today Is Rishika's Birthday! 🎉</h2>
+          <p class="section-lead" id="timer-lead">
+            Live Indian Standard Time celebration timer—counting every magical second of your birthday today!
+          </p>
+
+          <div class="timer-mode-tabs" role="tablist" aria-label="Birthday timer mode">
+            <button type="button" class="timer-tab-btn active" id="tab-today-ist" role="tab" aria-selected="true">
+              Today's Birthday Timer (IST)
+            </button>
+            <button type="button" class="timer-tab-btn" id="tab-next-bday" role="tab" aria-selected="false">
+              Next Birthday Countdown
+            </button>
+          </div>
+
+          <div class="countdown-grid" role="timer" aria-live="polite">
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-days">00</div>
+              <div class="countdown-label">Days</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-hours">00</div>
+              <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-minutes">00</div>
+              <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-seconds">00</div>
+              <div class="countdown-label">Seconds</div>
+            </div>
+          </div>
+
+          <p class="ist-live-readout">
+            Indian Standard Time (IST): <strong id="ist-clock-full">Loading IST...</strong>
+          </p>
+        </section>
+
+        <!-- Chapter 3: Birthday Wish Cards -->
+        <section class="story-section reveal-on-scroll" id="chapter-wishes">
+          <p class="section-kicker">Chapter III · Written In Starlight</p>
+          <h2 class="section-heading">Floating Birthday Wish Cards</h2>
+          <p class="section-lead">
+            Tap each floating card to flip it over and uncover a special wish written just for your year ahead.
+          </p>
+
+          <div class="wish-cards-grid">
+            <div class="wish-card-wrap">
+              <button type="button" class="wish-card" aria-label="Flip birthday wish card 1">
+                <span class="wish-face wish-front">
+                  <span class="wish-emblem">🌙</span>
+                  <span class="wish-front-title">First Starlight Wish</span>
+                  <span class="wish-front-sub">Tap to reveal</span>
+                </span>
+                <span class="wish-face wish-back">
+                  <span class="wish-quote">“May all your dreams come true.”</span>
+                  <span class="wish-back-note">Always Dream Big ✨</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="wish-card-wrap">
+              <button type="button" class="wish-card" aria-label="Flip birthday wish card 2">
+                <span class="wish-face wish-front">
+                  <span class="wish-emblem">💫</span>
+                  <span class="wish-front-title">Second Starlight Wish</span>
+                  <span class="wish-front-sub">Tap to reveal</span>
+                </span>
+                <span class="wish-face wish-back">
+                  <span class="wish-quote">“Wishing you happiness, health, and success.”</span>
+                  <span class="wish-back-note">Every Single Day ❤️</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="wish-card-wrap">
+              <button type="button" class="wish-card" aria-label="Flip birthday wish card 3">
+                <span class="wish-face wish-front">
+                  <span class="wish-emblem">🌸</span>
+                  <span class="wish-front-title">Third Starlight Wish</span>
+                  <span class="wish-front-sub">Tap to reveal</span>
+                </span>
+                <span class="wish-face wish-back">
+                  <span class="wish-quote">“Keep smiling and shining.”</span>
+                  <span class="wish-back-note">Your Smile Lights Up The Sky 🌟</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="wish-card-wrap">
+              <button type="button" class="wish-card" aria-label="Flip birthday wish card 4">
+                <span class="wish-face wish-front">
+                  <span class="wish-emblem">🎀</span>
+                  <span class="wish-front-title">Fourth Starlight Wish</span>
+                  <span class="wish-front-sub">Tap to reveal</span>
+                </span>
+                <span class="wish-face wish-back">
+                  <span class="wish-quote">“May this year be your best year yet.”</span>
+                  <span class="wish-back-note">Cheers To New Adventures 🎉</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Secret Easter Egg Section (Unlocked on 5th Moon Click) -->
+        <section class="story-section" id="secret-section-anchor">
+          <div class="secret-easter-egg" id="secret-easter-egg">
+            <p class="section-kicker">✨ Secret Moonlit Letter Unlocked ✨</p>
+            <h2 class="section-heading">A Hidden Note From The Heart</h2>
+            <div class="letter-body">Dear Rishika,
+You are truly special.
+May happiness always find you.
+May your smile never fade.
+May success, joy, laughter and beautiful memories follow you wherever you go.
+Happy Birthday ❤️</div>
+            <p class="letter-sign">- From Savana</p>
+          </div>
+        </section>
+
+        <!-- Grand Finale -->
+        <section class="finale-section reveal-on-scroll" id="grand-finale">
+          <div class="finale-balloons" id="finale-balloons" aria-hidden="true"></div>
+          <div class="finale-stage">
+            <div class="finale-sky-icons" aria-hidden="true">
+              <span>🌙</span>
+              <span>✨</span>
+              <span>🎈</span>
+              <span>💖</span>
+              <span>✨</span>
+            </div>
+            <h2 class="finale-title">🎉 HAPPY BIRTHDAY RISHIKA ❤️ 🎉</h2>
+            <p class="finale-message">
+              "May your life be filled with happiness, laughter, success, beautiful memories, and endless reasons to smile."
+            </p>
+            <div class="finale-characters" id="finale-characters"></div>
+            <p class="finale-signature">❤️ Made With Love By SAVANA ❤️</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Floating Gift Box -->
+    <button
+      type="button"
+      id="floating-gift-btn"
+      class="floating-gift-btn"
+      aria-label="Open Secret Birthday Gift"
+      title="Open Your Secret Gift 🎁"
+    >
+      🎁
+    </button>
+
+    <!-- Gift Reveal Modal -->
+    <div class="gift-modal-backdrop" id="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-modal-msg">
+      <div class="gift-modal-card">
+        <div class="gift-box-stage" id="gift-box-stage"></div>
+        <p class="gift-modal-text" id="gift-modal-msg">
+          Rishika, this surprise was made just for you ❤️
+        </p>
+        <button type="button" class="modal-close-btn" id="gift-close-btn">
+          Keep Celebrating ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Music Player -->
+    <div class="music-player" role="region" aria-label="Birthday music controls">
+      <button type="button" id="music-toggle-btn" class="music-btn" aria-label="Play or pause music">
+        ▶
+      </button>
+      <div class="music-meta">
+        <span class="music-title" id="music-title-label">Alag Aasmaan</span>
+        <span class="music-status" id="music-status">Paused</span>
+      </div>
+      <input
+        type="range"
+        id="music-volume"
+        class="volume-slider"
+        min="0"
+        max="1"
+        step="0.02"
+        value="0.75"
+        aria-label="Music volume"
+      />
+    </div>
+
+    <audio id="bg-music" src="/assets/aistudio/HBD__f589576d.mpeg" loop preload="auto"></audio>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // ============================================================
+        // 1. 3D SHADED SVG ART FACTORIES (Penguins & Pandas)
+        // ============================================================
+        let svgUid = 0;
+
+        function createPenguinSVG(accentColor, hatType, sizeMode) {
+          const id = ++svgUid;
+          const sizeClass = sizeMode === 'small' ? 'small' : sizeMode === 'tiny' ? 'tiny' : '';
+          const hatMarkup =
+            hatType === 'party'
+              ? `<g>
+                  <polygon points="43,19 56,-1 69,19" fill="url(#pg-hat-${id})" stroke="#ff7aa2" stroke-width="1.5"/>
+                  <circle cx="56" cy="-1" r="4.5" fill="#ff7aa2"/>
+                </g>`
+              : hatType === 'bow'
+              ? `<path d="M43,18 Q56,11 56,20 Q56,11 69,18 Q56,27 56,20 Q56,27 43,18 Z" fill="#ff5e95" stroke="#fff" stroke-opacity="0.35" stroke-width="1"/>`
+              : hatType === 'crown'
+              ? `<polygon points="43,18 46,6 52,13 56,3 60,13 66,6 69,18" fill="#ffd166" stroke="#f59e0b" stroke-width="1.2"/>`
+              : '';
+
+          return `
+            <svg class="critter-svg ${sizeClass}" viewBox="0 0 112 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="pg-body-${id}" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#4e68a8"/>
+                  <stop offset="52%" stop-color="#28375e"/>
+                  <stop offset="100%" stop-color="#131b33"/>
+                </radialGradient>
+                <radialGradient id="pg-belly-${id}" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="68%" stop-color="#edf2ff"/>
+                  <stop offset="100%" stop-color="#c4d1ec"/>
+                </radialGradient>
+                <linearGradient id="pg-beak-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe066"/>
+                  <stop offset="60%" stop-color="#ff9f1c"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+                <linearGradient id="pg-hat-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff099"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <!-- 3D Ground Contact Shadow -->
+              <ellipse cx="56" cy="122" rx="34" ry="7" fill="rgba(5, 10, 28, 0.36)"/>
+              <!-- 3D Feet -->
+              <ellipse cx="41" cy="116" rx="12" ry="6" fill="url(#pg-beak-${id})"/>
+              <ellipse cx="71" cy="116" rx="12" ry="6" fill="url(#pg-beak-${id})"/>
+              <!-- 3D Flippers / Wings -->
+              <ellipse class="wing-left" cx="19" cy="74" rx="11.5" ry="25" transform="rotate(17 19 74)" fill="url(#pg-body-${id})"/>
+              <ellipse class="wing-right" cx="93" cy="74" rx="11.5" ry="25" transform="rotate(-17 93 74)" fill="url(#pg-body-${id})"/>
+              <!-- Volumetric 3D Body -->
+              <ellipse cx="56" cy="74" rx="36" ry="42" fill="url(#pg-body-${id})"/>
+              <!-- Volumetric 3D Belly -->
+              <ellipse cx="56" cy="80" rx="25" ry="33" fill="url(#pg-belly-${id})"/>
+              <!-- 3D Head Sphere -->
+              <circle cx="56" cy="40" r="27" fill="url(#pg-body-${id})"/>
+              <!-- Specular Rim Light on Forehead -->
+              <ellipse cx="46" cy="24" rx="12" ry="5" transform="rotate(-16 46 24)" fill="rgba(255,255,255,0.22)"/>
+              <!-- Face Mask -->
+              <path d="M35 43 C35 28 49 26 56 35 C63 26 77 28 77 43 C77 56 67 61 56 61 C45 61 35 56 35 43 Z" fill="url(#pg-belly-${id})"/>
+              <!-- Glossy 3D Eyes -->
+              <circle cx="45" cy="40" r="4.5" fill="#0f172a"/>
+              <circle cx="67" cy="40" r="4.5" fill="#0f172a"/>
+              <circle cx="43.4" cy="38.2" r="1.7" fill="#ffffff"/>
+              <circle cx="65.4" cy="38.2" r="1.7" fill="#ffffff"/>
+              <circle cx="46.4" cy="41.4" r="0.8" fill="rgba(255,255,255,0.7)"/>
+              <circle cx="68.4" cy="41.4" r="0.8" fill="rgba(255,255,255,0.7)"/>
+              <!-- Blushing 3D Cheeks -->
+              <ellipse cx="38" cy="48" rx="4.8" ry="2.8" fill="#ff7aa2" opacity="0.72"/>
+              <ellipse cx="74" cy="48" rx="4.8" ry="2.8" fill="#ff7aa2" opacity="0.72"/>
+              <!-- 3D Beak -->
+              <path d="M49 45 Q56 42 63 45 L56 54 Z" fill="url(#pg-beak-${id})"/>
+              <!-- Cozy 3D Scarf -->
+              <path d="M32 58 Q56 67 80 58 L78 67 Q56 76 34 67 Z" fill="${accentColor}"/>
+              <path d="M34 59 Q56 66 78 59" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="61" y="61" width="9.5" height="19" rx="4.5" fill="${accentColor}"/>
+              ${hatMarkup}
+            </svg>
+          `;
+        }
+
+        function createPandaSVG(scarfColor, sizeMode, hatType) {
+          const id = ++svgUid;
+          const sizeClass = sizeMode === 'small' ? 'small' : sizeMode === 'tiny' ? 'tiny' : '';
+          const hatMarkup =
+            hatType === 'party'
+              ? `<polygon points="44,17 56,-1 68,17" fill="#ffd166" stroke="#ff7aa2" stroke-width="1.5"/><circle cx="56" cy="-1" r="4.2" fill="#ff7aa2"/>`
+              : hatType === 'bow'
+              ? `<path d="M44,16 Q56,10 56,18 Q56,10 68,16 Q56,24 56,18 Q56,24 44,16 Z" fill="#ff5e95"/>`
+              : '';
+
+          return `
+            <svg class="critter-svg ${sizeClass}" viewBox="0 0 112 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="pd-fur-${id}" cx="34%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="65%" stop-color="#f1f5f9"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </radialGradient>
+                <radialGradient id="pd-dark-${id}" cx="35%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#475569"/>
+                  <stop offset="55%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </radialGradient>
+              </defs>
+              <!-- 3D Ground Shadow -->
+              <ellipse cx="56" cy="122" rx="34" ry="7" fill="rgba(15, 23, 42, 0.25)"/>
+              <!-- 3D Ears -->
+              <circle cx="33" cy="22" r="11.5" fill="url(#pd-dark-${id})"/>
+              <circle cx="79" cy="22" r="11.5" fill="url(#pd-dark-${id})"/>
+              <!-- 3D Arms -->
+              <ellipse class="wing-left" cx="20" cy="75" rx="11.5" ry="22" transform="rotate(20 20 75)" fill="url(#pd-dark-${id})"/>
+              <ellipse class="wing-right" cx="92" cy="75" rx="11.5" ry="22" transform="rotate(-20 92 75)" fill="url(#pd-dark-${id})"/>
+              <!-- 3D Legs -->
+              <ellipse cx="40" cy="113" rx="11.5" ry="9.5" fill="url(#pd-dark-${id})"/>
+              <ellipse cx="72" cy="113" rx="11.5" ry="9.5" fill="url(#pd-dark-${id})"/>
+              <!-- 3D Plump Body -->
+              <ellipse cx="56" cy="78" rx="35" ry="35" fill="url(#pd-fur-${id})"/>
+              <!-- Shoulder Ribbon -->
+              <path d="M26 65 Q56 74 86 65 Q84 76 56 80 Q28 76 26 65 Z" fill="${scarfColor}"/>
+              <!-- 3D Head -->
+              <ellipse cx="56" cy="40" rx="29" ry="25" fill="url(#pd-fur-${id})"/>
+              <!-- 3D Eye Patches -->
+              <ellipse cx="43" cy="40" rx="8.8" ry="10.5" transform="rotate(15 43 40)" fill="url(#pd-dark-${id})"/>
+              <ellipse cx="69" cy="40" rx="8.8" ry="10.5" transform="rotate(-15 69 40)" fill="url(#pd-dark-${id})"/>
+              <!-- Glossy 3D Eyes -->
+              <circle cx="44" cy="39" r="3.6" fill="#ffffff"/>
+              <circle cx="68" cy="39" r="3.6" fill="#ffffff"/>
+              <circle cx="44.8" cy="38.5" r="1.8" fill="#0f172a"/>
+              <circle cx="67.2" cy="38.5" r="1.8" fill="#0f172a"/>
+              <circle cx="43.5" cy="37.5" r="0.9" fill="#ffffff"/>
+              <circle cx="66" cy="37.5" r="0.9" fill="#ffffff"/>
+              <!-- 3D Blush -->
+              <ellipse cx="33" cy="49" rx="4.8" ry="2.8" fill="#ff7aa2" opacity="0.82"/>
+              <ellipse cx="79" cy="49" rx="4.8" ry="2.8" fill="#ff7aa2" opacity="0.82"/>
+              <!-- 3D Nose & Smile -->
+              <ellipse cx="56" cy="46" rx="4.3" ry="2.8" fill="url(#pd-dark-${id})"/>
+              <path d="M51 51 Q56 56 61 51" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+              ${hatMarkup}
+              <!-- Bamboo Prop (visible when eating) -->
+              <g class="bamboo-prop">
+                <rect x="63" y="45" width="7.5" height="36" rx="3.2" transform="rotate(24 63 45)" fill="#52b788"/>
+                <line x1="60" y1="56" x2="68" y2="60" stroke="#2d6a4f" stroke-width="2"/>
+                <ellipse cx="75" cy="48" rx="7.5" ry="3.4" transform="rotate(-20 75 48)" fill="#74c69d"/>
+              </g>
+            </svg>
+          `;
+        }
+
+        // ============================================================
+        // 2. AUDIO ENGINE (/assets/aistudio/HBD__f589576d.mpeg)
+        // ============================================================
+        const audioEl = document.getElementById('bg-music');
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicStatusEl = document.getElementById('music-status');
+        const volumeSlider = document.getElementById('music-volume');
+
+        let isPlayingMusic = false;
+
+        function updateMusicUI() {
+          musicToggleBtn.textContent = isPlayingMusic ? '❚❚' : '▶';
+          musicStatusEl.textContent = isPlayingMusic ? 'Playing' : 'Paused';
+        }
+
+        function playBackgroundMusic() {
+          audioEl.volume = parseFloat(volumeSlider.value);
+          const playPromise = audioEl.play();
+          isPlayingMusic = true;
+          updateMusicUI();
+
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              isPlayingMusic = false;
+              updateMusicUI();
+            });
+          }
+        }
+
+        function pauseBackgroundMusic() {
+          isPlayingMusic = false;
+          audioEl.pause();
+          updateMusicUI();
+        }
+
+        audioEl.addEventListener('play', () => {
+          isPlayingMusic = true;
+          updateMusicUI();
+        });
+
+        audioEl.addEventListener('pause', () => {
+          isPlayingMusic = false;
+          updateMusicUI();
+        });
+
+        musicToggleBtn.addEventListener('click', () => {
+          if (isPlayingMusic) {
+            pauseBackgroundMusic();
+          } else {
+            playBackgroundMusic();
+          }
+        });
+
+        volumeSlider.addEventListener('input', () => {
+          audioEl.volume = parseFloat(volumeSlider.value);
+        });
+
+        // ============================================================
+        // 3. PARTICLE & FIREWORKS CANVAS (Cursor Trail, Touch, Burst, Finale)
+        // ============================================================
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let finaleFireworksActive = false;
+        let lastFireworkTime = 0;
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = window.innerWidth * dpr;
+          canvas.height = window.innerHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function spawnStarParticle(x, y, color) {
+          particles.push({
+            type: 'star',
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: (Math.random() - 0.5) * 1.4 - 0.4,
+            size: Math.random() * 4.5 + 3,
+            alpha: 1,
+            decay: 0.025 + Math.random() * 0.02,
+            color: color || ['#ffd166', '#ff7aa2', '#a5b4fc', '#ffffff'][Math.floor(Math.random() * 4)],
+            rot: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 0.12
+          });
+        }
+
+        function spawnHeartParticle(x, y) {
+          particles.push({
+            type: 'heart',
+            x,
+            y,
+            vx: (Math.random() - 0.5) * 3.8,
+            vy: -Math.random() * 3.4 - 1.2,
+            size: Math.random() * 8 + 7,
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.015,
+            color: ['#ff5e95', '#ff8fab', '#fb7185', '#f43f5e'][Math.floor(Math.random() * 4)]
+          });
+        }
+
+        function spawnConfettiBurst(cx, cy, count) {
+          const palette = ['#ff5e95', '#ffd166', '#72efdd', '#a78bfa', '#60a5fa', '#ffffff'];
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 8.5 + 2.5;
+            particles.push({
+              type: 'confetti',
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 3.5,
+              gravity: 0.18,
+              size: Math.random() * 6 + 4,
+              alpha: 1,
+              decay: 0.011 + Math.random() * 0.008,
+              color: palette[Math.floor(Math.random() * palette.length)],
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.25
+            });
+          }
+        }
+
+        function spawnFirework(x, y) {
+          const palette = ['#ffd166', '#ff7aa2', '#8ecae6', '#c792ff', '#80ed99'];
+          const color = palette[Math.floor(Math.random() * palette.length)];
+          const count = 34;
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+            const speed = Math.random() * 4.5 + 1.8;
+            particles.push({
+              type: 'spark',
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              gravity: 0.06,
+              size: Math.random() * 2.8 + 1.8,
+              alpha: 1,
+              decay: 0.016 + Math.random() * 0.01,
+              color
+            });
+          }
+        }
+
+        function drawMiniStar(x, y, r, rot) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const a = (i * Math.PI) / 2;
+            ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+            ctx.lineTo(Math.cos(a + Math.PI / 4) * (r * 0.35), Math.sin(a + Math.PI / 4) * (r * 0.35));
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawMiniHeart(x, y, size) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.beginPath();
+          const s = size * 0.5;
+          ctx.moveTo(0, s * 0.45);
+          ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.7, s * 0.6, 0, s * 1.5);
+          ctx.bezierCurveTo(s * 1.7, s * 0.6, s, -s * 0.5, 0, s * 0.45);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function tickCanvas(now) {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          if (finaleFireworksActive && now - lastFireworkTime > 950) {
+            lastFireworkTime = now;
+            spawnFirework(
+              window.innerWidth * (0.15 + Math.random() * 0.7),
+              window.innerHeight * (0.14 + Math.random() * 0.42)
+            );
+          }
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.gravity) p.vy += p.gravity;
+            if (p.vRot) p.rot += p.vRot;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+
+            if (p.type === 'star') {
+              ctx.shadowBlur = 10;
+              ctx.shadowColor = p.color;
+              drawMiniStar(p.x, p.y, p.size, p.rot);
+              ctx.shadowBlur = 0;
+            } else if (p.type === 'heart') {
+              drawMiniHeart(p.x, p.y, p.size);
+            } else if (p.type === 'confetti') {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+              ctx.restore();
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(tickCanvas);
+        }
+        requestAnimationFrame(tickCanvas);
+
+        // Desktop cursor glowing stars trail
+        let lastCursorTime = 0;
+        window.addEventListener('mousemove', (e) => {
+          const now = performance.now();
+          if (now - lastCursorTime < 28) return;
+          lastCursorTime = now;
+          spawnStarParticle(e.clientX, e.clientY);
+        });
+
+        // Mobile touch sparkles & hearts
+        window.addEventListener(
+          'touchstart',
+          (e) => {
+            for (const touch of e.touches) {
+              for (let i = 0; i < 4; i++) {
+                spawnStarParticle(touch.clientX, touch.clientY);
+              }
+              spawnHeartParticle(touch.clientX, touch.clientY);
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'touchmove',
+          (e) => {
+            const now = performance.now();
+            if (now - lastCursorTime < 45) return;
+            lastCursorTime = now;
+            const touch = e.touches[0];
+            if (touch) {
+              spawnStarParticle(touch.clientX, touch.clientY);
+              if (Math.random() > 0.55) spawnHeartParticle(touch.clientX, touch.clientY);
+            }
+          },
+          { passive: true }
+        );
+
+        // ============================================================
+        // 4. SKY ELEMENTS (Stars, Shooting Stars, Fireflies, Clouds, Hearts, Day Elements)
+        // ============================================================
+        const starLayer = document.getElementById('star-layer');
+        const fireflyLayer = document.getElementById('firefly-layer');
+        const cloudLayer = document.getElementById('cloud-layer');
+        const heartLayer = document.getElementById('heart-layer');
+        const butterflyLayer = document.getElementById('butterfly-layer');
+        const flowerLayer = document.getElementById('flower-layer');
+
+        const starColors = ['#fff5b8', '#ffd166', '#ff8fab', '#a5f3fc', '#c4b5fd', '#ffffff'];
+
+        function launchShootingStar(startX, startY) {
+          if (document.body.classList.contains('day-mode')) return;
+          const el = document.createElement('div');
+          el.className = 'shooting-star';
+          el.style.left = (startX ?? Math.random() * 65 + 5 + 'vw');
+          el.style.top = (startY ?? Math.random() * 40 + 4 + 'vh');
+          el.style.setProperty('--ang', 18 + Math.random() * 20 + 'deg');
+          el.style.setProperty('--tx', 180 + Math.random() * 160 + 'px');
+          el.style.setProperty('--ty', 90 + Math.random() * 110 + 'px');
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1100);
+        }
+
+        // Ambient twinkling stars
+        for (let i = 0; i < 95; i++) {
+          const s = document.createElement('span');
+          s.className = 'ambient-star';
+          const sz = Math.random() * 2.4 + 1;
+          s.style.width = sz + 'px';
+          s.style.height = sz + 'px';
+          s.style.left = Math.random() * 100 + '%';
+          s.style.top = Math.random() * 92 + '%';
+          s.style.setProperty('--dur', 2 + Math.random() * 3.5 + 's');
+          s.style.animationDelay = -Math.random() * 4 + 's';
+          starLayer.appendChild(s);
+        }
+
+        // Interactive Magic Stars
+        for (let i = 0; i < 24; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'interactive-star';
+          btn.setAttribute('aria-label', 'Twinkle magic star');
+          const left = 5 + Math.random() * 88;
+          const top = 6 + Math.random() * 72;
+          btn.style.left = left + '%';
+          btn.style.top = top + '%';
+          btn.style.color = starColors[i % starColors.length];
+          btn.style.setProperty('--sz', 18 + Math.random() * 14 + 'px');
+          btn.style.setProperty('--dur', 2.4 + Math.random() * 2.4 + 's');
+          btn.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1.5L14.6 9.4L22.5 12L14.6 14.6L12 22.5L9.4 14.6L1.5 12L9.4 9.4L12 1.5Z"/>
+            </svg>
+          `;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const nextColor = starColors[Math.floor(Math.random() * starColors.length)];
+            btn.style.color = nextColor;
+            btn.classList.remove('star-pop');
+            void btn.offsetWidth;
+            btn.classList.add('star-pop');
+
+            const rect = btn.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            for (let k = 0; k < 14; k++) {
+              spawnStarParticle(cx, cy, nextColor);
+            }
+            launchShootingStar(cx + 'px', cy + 'px');
+          });
+          starLayer.appendChild(btn);
+        }
+
+        // Periodic ambient shooting stars in Night Mode
+        setInterval(() => {
+          if (Math.random() > 0.35) launchShootingStar();
+        }, 4200);
+
+        // Fireflies
+        for (let i = 0; i < 22; i++) {
+          const f = document.createElement('span');
+          f.className = 'firefly';
+          f.style.left = Math.random() * 96 + '%';
+          f.style.top = 15 + Math.random() * 80 + '%';
+          f.style.setProperty('--dur', 8 + Math.random() * 9 + 's');
+          f.style.setProperty('--dx', (Math.random() - 0.5) * 140 + 'px');
+          f.style.setProperty('--dy', (Math.random() - 0.5) * 140 + 'px');
+          f.style.animationDelay = -Math.random() * 8 + 's';
+          fireflyLayer.appendChild(f);
+        }
+
+        // Clouds (some always present softly, extra fluffy clouds in Day Mode)
+        const cloudConfigs = [
+          { top: '12%', cw: 210, dur: 58, delay: -12, dayOnly: false },
+          { top: '26%', cw: 270, dur: 74, delay: -38, dayOnly: false },
+          { top: '52%', cw: 190, dur: 64, delay: -24, dayOnly: false },
+          { top: '18%', cw: 250, dur: 52, delay: -5, dayOnly: true },
+          { top: '38%', cw: 300, dur: 68, delay: -42, dayOnly: true },
+          { top: '66%', cw: 230, dur: 56, delay: -19, dayOnly: true }
+        ];
+        cloudConfigs.forEach((cfg) => {
+          const c = document.createElement('div');
+          c.className = 'cloud' + (cfg.dayOnly ? ' day-only' : '');
+          c.style.top = cfg.top;
+          c.style.setProperty('--cw', cfg.cw + 'px');
+          c.style.setProperty('--cdur', cfg.dur + 's');
+          c.style.animationDelay = cfg.delay + 's';
+          cloudLayer.appendChild(c);
+        });
+
+        // Day Mode Butterflies
+        const butterflyColors = ['#ff7aa2', '#ffd166', '#a78bfa', '#60a5fa', '#fb923c'];
+        for (let i = 0; i < 8; i++) {
+          const b = document.createElement('div');
+          b.className = 'butterfly';
+          b.style.left = Math.random() * 75 + '%';
+          b.style.top = 18 + Math.random() * 65 + '%';
+          b.style.setProperty('--bdur', 11 + Math.random() * 9 + 's');
+          b.style.animationDelay = -Math.random() * 10 + 's';
+          const col = butterflyColors[i % butterflyColors.length];
+          b.innerHTML = `
+            <div class="butterfly-wings">
+              <svg viewBox="0 0 36 28" width="30" height="24" fill="${col}">
+                <ellipse cx="10" cy="10" rx="8" ry="7" opacity="0.9"/>
+                <ellipse cx="26" cy="10" rx="8" ry="7" opacity="0.9"/>
+                <ellipse cx="12" cy="20" rx="6" ry="5" opacity="0.75"/>
+                <ellipse cx="24" cy="20" rx="6" ry="5" opacity="0.75"/>
+                <rect x="17" y="5" width="2" height="18" rx="1" fill="#2d3748"/>
+              </svg>
+            </div>
+          `;
+          butterflyLayer.appendChild(b);
+        }
+
+        // Day Mode Meadow Flowers
+        const flowerPetals = ['#ff7aa2', '#ffd166', '#f472b6', '#c084fc', '#fb7185', '#fde047'];
+        for (let i = 0; i < 12; i++) {
+          const col = flowerPetals[i % flowerPetals.length];
+          const h = 42 + (i % 3) * 16;
+          const wrap = document.createElement('div');
+          wrap.className = 'meadow-flower';
+          wrap.style.setProperty('--fdur', 3.5 + Math.random() * 2 + 's');
+          wrap.style.animationDelay = -Math.random() * 3 + 's';
+          wrap.innerHTML = `
+            <svg width="36" height="${h + 26}" viewBox="0 0 36 80" fill="none">
+              <path d="M18 80 Q15 55 18 28" stroke="#38a169" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="12" cy="58" rx="6" ry="3" transform="rotate(-25 12 58)" fill="#48bb78"/>
+              <ellipse cx="24" cy="52" rx="6" ry="3" transform="rotate(25 24 52)" fill="#48bb78"/>
+              <circle cx="18" cy="16" r="6" fill="${col}"/>
+              <circle cx="10" cy="22" r="6" fill="${col}"/>
+              <circle cx="26" cy="22" r="6" fill="${col}"/>
+              <circle cx="13" cy="30" r="6" fill="${col}"/>
+              <circle cx="23" cy="30" r="6" fill="${col}"/>
+              <circle cx="18" cy="23" r="5" fill="#fef08a"/>
+            </svg>
+          `;
+          flowerLayer.appendChild(wrap);
+        }
+
+        // Interactive Floating Hearts
+        const heartWishes = [
+          'Stay Blessed ❤️',
+          'Keep Smiling ❤️',
+          'Dream Big ❤️',
+          'You Are Amazing ❤️'
+        ];
+
+        function showWishToast(x, y, text) {
+          const toast = document.createElement('div');
+          toast.className = 'wish-float-toast';
+          toast.style.left = x + 'px';
+          toast.style.top = y + 'px';
+          toast.textContent = text;
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 1900);
+        }
+
+        function spawnInteractiveHeart(customLeft) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'floating-heart-btn';
+          btn.setAttribute('aria-label', 'Burst floating heart for a birthday wish');
+          btn.style.left = (customLeft ?? 6 + Math.random() * 88) + '%';
+          btn.style.setProperty('--hdur', 11 + Math.random() * 7 + 's');
+          btn.style.setProperty('--sway', (Math.random() - 0.5) * 60 + 'px');
+          const sz = 24 + Math.random() * 14;
+          btn.innerHTML = `
+            <svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          `;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const rect = btn.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            for (let i = 0; i < 16; i++) {
+              spawnHeartParticle(cx, cy);
+            }
+            const msg = heartWishes[Math.floor(Math.random() * heartWishes.length)];
+            showWishToast(cx, cy - 10, msg);
+            btn.remove();
+          });
+          heartLayer.appendChild(btn);
+          setTimeout(() => {
+            if (btn.parentNode) btn.remove();
+          }, 18500);
+        }
+
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => spawnInteractiveHeart(), i * 700);
+        }
+        setInterval(() => {
+          if (heartLayer.childElementCount < 14) {
+            spawnInteractiveHeart();
+          }
+        }, 1600);
+
+        // ============================================================
+        // 5. 3D PENGUINS, PANDAS & INTERACTIVE PLAYGROUND
+        // ============================================================
+        const penguinMessages = [
+          'Happy Birthday Rishika ❤️',
+          'Have an amazing day!',
+          'Wishing you endless happiness!',
+          'You deserve all the smiles in the world!',
+          'Keep shining like the stars!'
+        ];
+
+        const pandaMessages = [
+          'Happy Birthday Rishika!',
+          'Sending Panda Hugs!',
+          "You're Awesome!",
+          'Today Is Your Day!'
+        ];
+
+        function createCritterPair(options) {
+          const slot = document.createElement('div');
+          slot.className = 'critter-slot';
+
+          const bubble = document.createElement('div');
+          bubble.className = 'critter-bubble';
+          slot.appendChild(bubble);
+
+          let bubbleTimer = null;
+          function showBubble(text, targetBubble, durationMs) {
+            const b = targetBubble || bubble;
+            b.textContent = text;
+            b.classList.add('show');
+            clearTimeout(bubbleTimer);
+            bubbleTimer = setTimeout(() => b.classList.remove('show'), durationMs || 2800);
+          }
+
+          // Penguin
+          const pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.className = 'penguin-actor' + (options.isFinale ? ' finale-critter' : '');
+          pBtn.setAttribute('aria-label', 'Tap 3D penguin');
+          pBtn.innerHTML = createPenguinSVG(options.scarf, options.hat, options.sizeMode);
+
+          function triggerPenguinCelebrate(customMsg, durationMs) {
+            pBtn.classList.remove('anim-jump-dance', 'anim-wave');
+            void pBtn.offsetWidth;
+            pBtn.classList.add('anim-jump-dance', 'anim-wave');
+
+            const hostSlot = pBtn.parentElement || slot;
+            for (let k = 0; k < 3; k++) {
+              setTimeout(() => {
+                const kiss = document.createElement('span');
+                kiss.className = 'kiss-heart';
+                kiss.textContent = '💖';
+                hostSlot.appendChild(kiss);
+                setTimeout(() => kiss.remove(), 1200);
+              }, k * 160);
+            }
+
+            if (!options.isFinale) {
+              const msg = customMsg || penguinMessages[Math.floor(Math.random() * penguinMessages.length)];
+              showBubble(msg, null, durationMs);
+            }
+          }
+
+          pBtn.addEventListener('click', (e) => {
+            if (options.onPlaygroundTap) {
+              e.stopPropagation();
+              options.onPlaygroundTap(options.index, 'penguin');
+              return;
+            }
+            triggerPenguinCelebrate();
+          });
+          slot.appendChild(pBtn);
+
+          // Panda
+          const pdBtn = document.createElement('button');
+          pdBtn.type = 'button';
+          pdBtn.className = 'panda-actor' + (options.isFinale ? ' finale-critter' : '');
+          pdBtn.setAttribute('aria-label', 'Tap 3D panda');
+          pdBtn.innerHTML = createPandaSVG(options.scarf, options.sizeMode, options.hat);
+
+          function triggerPandaCelebrate(customMsg, durationMs) {
+            pdBtn.classList.remove('anim-jump-dance', 'anim-roll', 'eating-bamboo');
+            void pdBtn.offsetWidth;
+            const moves = ['anim-jump-dance', 'anim-roll', 'eating-bamboo'];
+            const chosen = moves[Math.floor(Math.random() * moves.length)];
+            pdBtn.classList.add(chosen);
+            if (chosen === 'eating-bamboo') {
+              pdBtn.classList.add('anim-wave');
+              setTimeout(() => pdBtn.classList.remove('eating-bamboo', 'anim-wave'), 1800);
+            }
+            if (!options.isFinale) {
+              const msg = customMsg || pandaMessages[Math.floor(Math.random() * pandaMessages.length)];
+              showBubble(msg, null, durationMs);
+            }
+          }
+
+          pdBtn.addEventListener('click', (e) => {
+            if (options.onPlaygroundTap) {
+              e.stopPropagation();
+              options.onPlaygroundTap(options.index, 'panda');
+              return;
+            }
+            triggerPandaCelebrate();
+          });
+          slot.appendChild(pdBtn);
+
+          return { slot, pBtn, pdBtn, triggerPenguinCelebrate, triggerPandaCelebrate };
+        }
+
+        // Populate Hero Critters (4 flanking 3D Penguins / Pandas)
+        const heroCritters = document.getElementById('hero-critters');
+        const allPenguins = [];
+        [
+          { scarf: '#ff7aa2', hat: 'party', sizeMode: 'small' },
+          { scarf: '#60a5fa', hat: 'bow', sizeMode: 'small' },
+          { scarf: '#ffd166', hat: 'crown', sizeMode: 'small' },
+          { scarf: '#72efdd', hat: 'none', sizeMode: 'small' }
+        ].forEach((cfg) => {
+          const pair = createCritterPair(cfg);
+          heroCritters.appendChild(pair.slot);
+          allPenguins.push(pair.pBtn);
+        });
+
+        // Populate Chapter 1: 7-Penguin / 7-Panda Interactive Playground
+        const playgroundArena = document.getElementById('critter-playground');
+        const playgroundHint = document.getElementById('playground-hint');
+        const playgroundProps = document.getElementById('playground-props');
+
+        // Scenery props inside playground
+        playgroundProps.innerHTML = `
+          <svg width="100%" height="100%" viewBox="0 0 1000 410" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Snow / Meadow Mounds -->
+            <ellipse cx="160" cy="340" rx="220" ry="65" fill="rgba(255,255,255,0.08)"/>
+            <ellipse cx="830" cy="350" rx="240" ry="70" fill="rgba(255,255,255,0.08)"/>
+            <!-- Cute Glowing Lantern Posts / Bamboo Groves -->
+            <g opacity="0.75">
+              <rect x="92" y="210" width="5" height="90" rx="2.5" fill="rgba(255,255,255,0.35)"/>
+              <circle cx="94.5" cy="205" r="11" fill="#ffd166" opacity="0.85"/>
+              <rect x="900" y="218" width="5" height="86" rx="2.5" fill="rgba(255,255,255,0.35)"/>
+              <circle cx="902.5" cy="213" r="11" fill="#ff7aa2" opacity="0.85"/>
+            </g>
+          </svg>
+        `;
+
+        const playgroundSpecs = [
+          { scarf: '#ff7aa2', hat: 'party', homeX: 13, homeY: 16 },
+          { scarf: '#ffd166', hat: 'crown', homeX: 27, homeY: 26 },
+          { scarf: '#60a5fa', hat: 'bow', homeX: 41, homeY: 13 },
+          { scarf: '#72efdd', hat: 'party', homeX: 54, homeY: 28 },
+          { scarf: '#c084fc', hat: 'bow', homeX: 67, homeY: 15 },
+          { scarf: '#fb923c', hat: 'none', homeX: 79, homeY: 26 },
+          { scarf: '#f43f5e', hat: 'crown', homeX: 90, homeY: 16 }
+        ];
+
+        const playgroundMembers = [];
+        let scatterTimer = null;
+        let isGathered = false;
+
+        function scatterPlayground() {
+          isGathered = false;
+          playgroundMembers.forEach((m) => {
+            m.wrap.style.left = m.homeX + '%';
+            m.wrap.style.bottom = m.homeY + '%';
+            m.wrap.style.zIndex = '8';
+          });
+        }
+
+        function gatherPlaygroundAt(centerIndex, kind) {
+          isGathered = true;
+          clearTimeout(scatterTimer);
+
+          const target = playgroundMembers[centerIndex];
+          const cx = Math.min(68, Math.max(32, target ? target.homeX : 50));
+          const cy = 18;
+
+          // Arrange all 7 critters into a cozy huddle around the touched critter
+          const offsets = [
+            { dx: 0, dy: 2, z: 16 },
+            { dx: -11, dy: 7, z: 13 },
+            { dx: 11, dy: 7, z: 13 },
+            { dx: -20, dy: 1, z: 14 },
+            { dx: 20, dy: 1, z: 14 },
+            { dx: -15, dy: -6, z: 17 },
+            { dx: 15, dy: -6, z: 17 }
+          ];
+
+          const ordered = [playgroundMembers[centerIndex], ...playgroundMembers.filter((_, idx) => idx !== centerIndex)];
+          ordered.forEach((m, orderIdx) => {
+            const off = offsets[orderIdx] || { dx: 0, dy: 0, z: 10 };
+            const gx = Math.min(90, Math.max(10, cx + off.dx));
+            const gy = Math.min(34, Math.max(8, cy + off.dy));
+
+            m.wrap.style.left = gx + '%';
+            m.wrap.style.bottom = gy + '%';
+            m.wrap.style.zIndex = String(off.z);
+
+            setTimeout(() => {
+              if (kind === 'panda' || document.body.classList.contains('day-mode')) {
+                m.pair.triggerPandaCelebrate('Happy Birthday Rishika! ❤️', 4000);
+              } else {
+                m.pair.triggerPenguinCelebrate('Happy Birthday Rishika ❤️', 4000);
+              }
+            }, 220 + orderIdx * 75);
+          });
+
+          const rect = playgroundArena.getBoundingClientRect();
+          spawnConfettiBurst(rect.left + (rect.width * cx) / 100, rect.top + rect.height * 0.52, 48);
+
+          scatterTimer = setTimeout(scatterPlayground, 4800);
+        }
+
+        playgroundSpecs.forEach((cfg, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'playground-critter';
+          wrap.style.left = cfg.homeX + '%';
+          wrap.style.bottom = cfg.homeY + '%';
+
+          const pair = createCritterPair({
+            scarf: cfg.scarf,
+            hat: cfg.hat,
+            sizeMode: 'tiny',
+            index: idx,
+            onPlaygroundTap: gatherPlaygroundAt
+          });
+
+          wrap.appendChild(pair.slot);
+          playgroundArena.appendChild(wrap);
+          allPenguins.push(pair.pBtn);
+          playgroundMembers.push({ wrap, pair, homeX: cfg.homeX, homeY: cfg.homeY });
+        });
+
+        // Subtle playful idle wandering when not gathered
+        setInterval(() => {
+          if (isGathered) return;
+          playgroundMembers.forEach((m) => {
+            const jx = (Math.random() - 0.5) * 5;
+            const jy = (Math.random() - 0.5) * 4;
+            m.wrap.style.left = Math.min(91, Math.max(9, m.homeX + jx)) + '%';
+            m.wrap.style.bottom = Math.min(32, Math.max(10, m.homeY + jy)) + '%';
+          });
+        }, 2600);
+
+        playgroundArena.addEventListener('click', () => {
+          if (isGathered) {
+            clearTimeout(scatterTimer);
+            scatterPlayground();
+          } else {
+            gatherPlaygroundAt(3, document.body.classList.contains('day-mode') ? 'panda' : 'penguin');
+          }
+        });
+
+        // Populate Grand Finale Characters (6 3D Penguins & Pandas celebrating together!)
+        const finaleChars = document.getElementById('finale-characters');
+        [
+          { scarf: '#ff7aa2', hat: 'party', sizeMode: 'tiny', isFinale: true },
+          { scarf: '#ffd166', hat: 'bow', sizeMode: 'tiny', isFinale: true },
+          { scarf: '#60a5fa', hat: 'crown', sizeMode: 'tiny', isFinale: true }
+        ].forEach((cfg) => {
+          const pair = createCritterPair(cfg);
+
+          const pWrap = document.createElement('div');
+          pWrap.className = 'critter-slot';
+          pWrap.appendChild(pair.pBtn);
+          const pBubble = document.createElement('div');
+          pBubble.className = 'critter-bubble';
+          pWrap.appendChild(pBubble);
+          pair.pBtn.addEventListener('click', () => {
+            pBubble.textContent = penguinMessages[Math.floor(Math.random() * penguinMessages.length)];
+            pBubble.classList.add('show');
+            setTimeout(() => pBubble.classList.remove('show'), 2200);
+          });
+
+          const pdWrap = document.createElement('div');
+          pdWrap.className = 'critter-slot';
+          pdWrap.appendChild(pair.pdBtn);
+          const pdBubble = document.createElement('div');
+          pdBubble.className = 'critter-bubble';
+          pdWrap.appendChild(pdBubble);
+          pair.pdBtn.addEventListener('click', () => {
+            pdBubble.textContent = pandaMessages[Math.floor(Math.random() * pandaMessages.length)];
+            pdBubble.classList.add('show');
+            setTimeout(() => pdBubble.classList.remove('show'), 2200);
+          });
+
+          finaleChars.appendChild(pWrap);
+          finaleChars.appendChild(pdWrap);
+        });
+
+        // ============================================================
+        // 6. MOON & SUN TOGGLE + SECRET 5-CLICK EASTER EGG
+        // ============================================================
+        const celestialOrb = document.getElementById('celestial-orb');
+        const celestialHint = document.getElementById('celestial-hint');
+        const secretEasterEgg = document.getElementById('secret-easter-egg');
+        const storyExperience = document.getElementById('story-experience');
+
+        let celestialClickCount = 0;
+        let secretUnlocked = false;
+
+        celestialOrb.addEventListener('click', () => {
+          celestialClickCount++;
+          celestialOrb.classList.remove('morphing');
+          void celestialOrb.offsetWidth;
+          celestialOrb.classList.add('morphing');
+
+          const goingToDay = !document.body.classList.contains('day-mode');
+
+          if (goingToDay) {
+            allPenguins.forEach((p) => {
+              p.classList.add('anim-wave');
+              setTimeout(() => p.classList.remove('anim-wave'), 900);
+            });
+          }
+
+          document.body.classList.toggle('day-mode');
+          celestialHint.textContent = goingToDay ? 'Tap the Sun' : 'Tap the Moon';
+          playgroundHint.textContent = goingToDay
+            ? '🐼 Tap any panda to gather everyone together!'
+            : '🐧 Tap any penguin to gather everyone together!';
+
+          const rect = celestialOrb.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          for (let i = 0; i < 18; i++) {
+            spawnStarParticle(cx, cy, goingToDay ? '#ffd166' : '#a5b4fc');
+          }
+
+          if (celestialClickCount === 5 && !secretUnlocked) {
+            secretUnlocked = true;
+            if (!storyExperience.classList.contains('revealed')) {
+              revealStoryExperience(false);
+            }
+            secretEasterEgg.classList.add('unlocked');
+            spawnConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.45, 75);
+            showWishToast(window.innerWidth / 2, 110, '✨ Secret Letter Unlocked! ✨');
+            setTimeout(() => {
+              secretEasterEgg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 350);
+          }
+        });
+
+        // ============================================================
+        // 7. BEGIN SURPRISE & SCROLL REVEAL / PARALLAX
+        // ============================================================
+        const beginBtn = document.getElementById('begin-btn');
+
+        function revealStoryExperience(shouldScroll) {
+          storyExperience.classList.add('revealed');
+          observeScrollSections();
+          if (shouldScroll) {
+            setTimeout(() => {
+              document.getElementById('chapter-companions').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }, 160);
+          }
+        }
+
+        beginBtn.addEventListener('click', () => {
+          playBackgroundMusic();
+          const rect = beginBtn.getBoundingClientRect();
+          spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 65);
+          revealStoryExperience(true);
+        });
+
+        function observeScrollSections() {
+          const targets = document.querySelectorAll('.reveal-on-scroll');
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('visible');
+                  if (entry.target.id === 'grand-finale') {
+                    finaleFireworksActive = true;
+                  }
+                }
+              });
+            },
+            { threshold: 0.14 }
+          );
+          targets.forEach((t) => io.observe(t));
+        }
+
+        // Scroll effects: parallax stars/clouds, penguins wave, hearts appear
+        let lastScrollHeart = 0;
+        let lastScrollWave = 0;
+        window.addEventListener(
+          'scroll',
+          () => {
+            const y = window.scrollY;
+            starLayer.style.transform = `translateY(${Math.min(y * -0.05, 0)}px)`;
+            cloudLayer.style.transform = `translateY(${y * -0.03}px)`;
+
+            const now = performance.now();
+            if (now - lastScrollWave > 1600) {
+              lastScrollWave = now;
+              allPenguins.forEach((p) => {
+                p.classList.add('anim-wave');
+                setTimeout(() => p.classList.remove('anim-wave'), 850);
+              });
+            }
+
+            if (now - lastScrollHeart > 950 && heartLayer.childElementCount < 16) {
+              lastScrollHeart = now;
+              spawnInteractiveHeart();
+            }
+          },
+          { passive: true }
+        );
+
+        // ============================================================
+        // 8. REAL-TIME INDIAN STANDARD TIME (IST) BIRTHDAY TIMER
+        // ============================================================
+        const cdDays = document.getElementById('cd-days');
+        const cdHours = document.getElementById('cd-hours');
+        const cdMinutes = document.getElementById('cd-minutes');
+        const cdSeconds = document.getElementById('cd-seconds');
+        const heroIstClock = document.getElementById('hero-ist-clock');
+        const heroIstRemaining = document.getElementById('hero-ist-remaining');
+        const istClockFull = document.getElementById('ist-clock-full');
+        const timerHeading = document.getElementById('timer-heading');
+        const timerLead = document.getElementById('timer-lead');
+        const tabTodayIst = document.getElementById('tab-today-ist');
+        const tabNextBday = document.getElementById('tab-next-bday');
+
+        const IST_OFFSET_MS = 330 * 60 * 1000; // UTC+05:30 (Asia/Kolkata)
+        const istInitial = new Date(Date.now() + IST_OFFSET_MS);
+        const birthMonth = istInitial.getUTCMonth();
+        const birthDate = istInitial.getUTCDate();
+        let timerMode = 'today';
+
+        tabTodayIst.addEventListener('click', () => {
+          timerMode = 'today';
+          tabTodayIst.classList.add('active');
+          tabTodayIst.setAttribute('aria-selected', 'true');
+          tabNextBday.classList.remove('active');
+          tabNextBday.setAttribute('aria-selected', 'false');
+          timerHeading.textContent = "🎂 Today Is Rishika's Birthday! 🎉";
+          timerLead.textContent =
+            'Live Indian Standard Time celebration timer—counting every magical second left in your birthday today!';
+          updateISTTimers();
+        });
+
+        tabNextBday.addEventListener('click', () => {
+          timerMode = 'next';
+          tabNextBday.classList.add('active');
+          tabNextBday.setAttribute('aria-selected', 'true');
+          tabTodayIst.classList.remove('active');
+          tabTodayIst.setAttribute('aria-selected', 'false');
+          timerHeading.textContent = "⏳ Countdown to Rishika's Next Birthday";
+          timerLead.textContent =
+            'Counting down in real Indian Standard Time (IST) to your next birthday celebration!';
+          updateISTTimers();
+        });
+
+        function formatISTClock(istNow) {
+          const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          const d = istNow.getUTCDate();
+          const m = months[istNow.getUTCMonth()];
+          const y = istNow.getUTCFullYear();
+          const h24 = istNow.getUTCHours();
+          const min = String(istNow.getUTCMinutes()).padStart(2, '0');
+          const sec = String(istNow.getUTCSeconds()).padStart(2, '0');
+          const ampm = h24 >= 12 ? 'PM' : 'AM';
+          const h12 = String(h24 % 12 || 12).padStart(2, '0');
+          return {
+            shortTime: `${h12}:${min}:${sec} ${ampm}`,
+            full: `${String(d).padStart(2, '0')} ${m} ${y} · ${h12}:${min}:${sec} ${ampm} IST`
+          };
+        }
+
+        function updateISTTimers() {
+          const istNowMs = Date.now() + IST_OFFSET_MS;
+          const istNow = new Date(istNowMs);
+          const clock = formatISTClock(istNow);
+
+          // Remaining time in today's birthday (until midnight IST)
+          const endOfTodayIstMs = Date.UTC(
+            istNow.getUTCFullYear(),
+            istNow.getUTCMonth(),
+            istNow.getUTCDate() + 1,
+            0,
+            0,
+            0
+          );
+          const todayRemainingMs = Math.max(0, endOfTodayIstMs - istNowMs);
+          const remH = Math.floor((todayRemainingMs / (1000 * 60 * 60)) % 24);
+          const remM = Math.floor((todayRemainingMs / (1000 * 60)) % 60);
+          const remS = Math.floor((todayRemainingMs / 1000) % 60);
+
+          heroIstClock.textContent = `IST: ${clock.shortTime}`;
+          heroIstRemaining.textContent = `${String(remH).padStart(2, '0')}h ${String(remM).padStart(2, '0')}m ${String(remS).padStart(2, '0')}s left today`;
+          istClockFull.textContent = clock.full;
+
+          if (timerMode === 'today') {
+            cdDays.textContent = '00';
+            cdHours.textContent = String(remH).padStart(2, '0');
+            cdMinutes.textContent = String(remM).padStart(2, '0');
+            cdSeconds.textContent = String(remS).padStart(2, '0');
+          } else {
+            let nextYear = istNow.getUTCFullYear();
+            let targetMs = Date.UTC(nextYear, birthMonth, birthDate, 0, 0, 0);
+            if (targetMs <= istNowMs) {
+              targetMs = Date.UTC(nextYear + 1, birthMonth, birthDate, 0, 0, 0);
+            }
+            const diff = Math.max(0, targetMs - istNowMs);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            cdDays.textContent = String(days).padStart(2, '0');
+            cdHours.textContent = String(hours).padStart(2, '0');
+            cdMinutes.textContent = String(mins).padStart(2, '0');
+            cdSeconds.textContent = String(secs).padStart(2, '0');
+          }
+        }
+        updateISTTimers();
+        setInterval(updateISTTimers, 1000);
+
+        // ============================================================
+        // 9. FLIPPING WISH CARDS
+        // ============================================================
+        document.querySelectorAll('.wish-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            card.classList.toggle('flipped');
+            const rect = card.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            for (let i = 0; i < 12; i++) {
+              spawnStarParticle(cx + (Math.random() - 0.5) * 90, cy + (Math.random() - 0.5) * 60);
+            }
+          });
+        });
+
+        // ============================================================
+        // 10. SECRET FLOATING GIFT BOX
+        // ============================================================
+        const floatingGiftBtn = document.getElementById('floating-gift-btn');
+        const giftModal = document.getElementById('gift-modal');
+        const giftBoxStage = document.getElementById('gift-box-stage');
+        const giftCloseBtn = document.getElementById('gift-close-btn');
+
+        floatingGiftBtn.addEventListener('click', () => {
+          floatingGiftBtn.classList.remove('shaking');
+          void floatingGiftBtn.offsetWidth;
+          floatingGiftBtn.classList.add('shaking');
+
+          setTimeout(() => {
+            giftBoxStage.innerHTML = `
+              <div class="gift-open-lid"></div>
+              <div class="gift-pop-penguin">${createPenguinSVG('#ff7aa2', 'party', 'small')}</div>
+              <div class="gift-open-base"></div>
+            `;
+            giftModal.classList.add('open');
+            spawnConfettiBurst(window.innerWidth / 2, window.innerHeight / 2, 110);
+          }, 480);
+        });
+
+        function closeGiftModal() {
+          giftModal.classList.remove('open');
+        }
+
+        giftCloseBtn.addEventListener('click', closeGiftModal);
+        giftModal.addEventListener('click', (e) => {
+          if (e.target === giftModal) closeGiftModal();
+        });
+
+        // ============================================================
+        // 11. GRAND FINALE BALLOONS
+        // ============================================================
+        const finaleBalloons = document.getElementById('finale-balloons');
+        const balloonColors = ['#ff5e95', '#ffd166', '#72efdd', '#a78bfa', '#60a5fa', '#fb923c'];
+        for (let i = 0; i < 16; i++) {
+          const b = document.createElement('span');
+          b.className = 'balloon';
+          b.style.left = 4 + Math.random() * 92 + '%';
+          b.style.background = `radial-gradient(circle at 30% 30%, rgba(255,255,255,0.65), ${balloonColors[i % balloonColors.length]} 70%)`;
+          b.style.setProperty('--bdur', 10 + Math.random() * 7 + 's');
+          b.style.setProperty('--bsway', (Math.random() - 0.5) * 65 + 'px');
+          b.style.animationDelay = -Math.random() * 11 + 's';
+          finaleBalloons.appendChild(b);
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Rishika",
+  "description": "A magical, interactive birthday surprise story made especially for Rishika.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
